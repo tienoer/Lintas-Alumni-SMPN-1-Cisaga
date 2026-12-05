@@ -1,0 +1,2588 @@
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALUMNI SMPN 1 CISAGA — Satu Almamater, Beribu Kenangan, Tetap Bersaudara.</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --navy-950: #061224;
+      --navy-900: #0B1F3A;
+      --navy-800: #13335E;
+      --navy-700: #1D4982;
+      --gold-500: #D4AF37;
+      --gold-400: #E5C148;
+      --gold-200: #F7E59E;
+      --white: #FFFFFF;
+      --bg-soft: #F4F7FB;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border-soft: #E2E8F0;
+      --danger: #B91C1C;
+      --success: #047857;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 14px rgba(11, 31, 58, 0.06);
+      --shadow-md: 0 12px 28px rgba(11, 31, 58, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top Info Bar */
+    .topbar {
+      background: var(--navy-950);
+      color: var(--gold-200);
+      font-size: 12px;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      font-size: 11px;
+      color: #fff;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #F59E0B;
+      display: inline-block;
+    }
+    .dot.live { background: #10B981; }
+
+    /* Navbar */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy-900);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold-500);
+      box-shadow: var(--shadow-md);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      text-align: left;
+    }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-500);
+      background: var(--navy-800);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; color: var(--white); }
+    .brand-slogan { font-size: 11px; color: var(--gold-200); font-style: italic; display: none; }
+    @media (min-width: 640px) {
+      .brand-title { font-size: 17px; }
+      .brand-slogan { display: block; }
+    }
+
+    nav.desktop-nav {
+      display: none;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      nav.desktop-nav { display: flex; }
+    }
+    .nav-btn {
+      background: transparent;
+      color: #E2E8F0;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.12); color: var(--gold-200); }
+    .nav-btn.active { background: var(--gold-500); color: var(--navy-900); font-weight: 800; }
+
+    .hamburger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-200);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    @media (min-width: 960px) { .hamburger { display: none; } }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: var(--navy-950);
+      padding: 10px 16px 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      gap: 4px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer button {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.05);
+      color: #F8FAFC;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mobile-drawer button.active { background: var(--gold-500); color: var(--navy-900); font-weight: 800; }
+
+    /* Container & Sections */
+    main { flex: 1; padding-bottom: 56px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    .page-section { display: none; padding-top: 28px; }
+    .page-section.active { display: block; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 36px 16px 56px;
+      border-bottom: 4px solid var(--gold-500);
+    }
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold-200);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 32px; font-weight: 900; line-height: 1.15; letter-spacing: 0.3px; }
+    @media (min-width: 640px) { .hero h1 { font-size: 44px; } }
+    .hero h1 span { color: var(--gold-400); }
+    .hero-quote {
+      margin: 14px 0;
+      padding-left: 14px;
+      border-left: 4px solid var(--gold-500);
+      color: var(--gold-200);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 16px;
+    }
+    .hero p.lead { color: #E2E8F0; font-size: 15px; margin-bottom: 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-gold { background: var(--gold-500); color: var(--navy-900); }
+    .btn-gold:hover { background: var(--gold-400); }
+    .btn-navy { background: var(--navy-900); color: var(--gold-200); border: 1px solid var(--gold-500); }
+    .btn-navy:hover { background: var(--navy-800); }
+    .btn-outline-light { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border: 1px solid #CBD5E1; }
+    .btn-outline:hover { background: #F8FAFC; border-color: var(--navy-900); }
+    .btn-danger { background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA; }
+    .btn-danger:hover { background: #FEE2E2; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+
+    .building-box {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid rgba(212, 175, 55, 0.6);
+      box-shadow: var(--shadow-md);
+      background: var(--navy-950);
+      min-height: 250px;
+    }
+    .building-box img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+    .building-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(11, 31, 58, 0.88);
+      color: var(--gold-200);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: -28px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 10;
+    }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .stat-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--navy-900); color: var(--gold-400);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; flex-shrink: 0;
+    }
+    .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); font-weight: 700; }
+    .stat-value { font-size: 26px; font-weight: 900; color: var(--navy-900); line-height: 1.2; }
+    .stat-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* Cards & Blocks */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .card-gold { border-color: rgba(212, 175, 55, 0.55); }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #B48914;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-title { font-size: 22px; font-weight: 800; color: var(--navy-900); margin-bottom: 10px; }
+    @media (min-width: 640px) { .section-title { font-size: 26px; } }
+    .welcome-text p { margin-bottom: 12px; color: #334155; font-size: 15px; }
+    .welcome-sign { font-weight: 800; color: var(--navy-900); margin-top: 14px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .alumni-item {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #FAFCFF;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .alumni-item:hover { border-color: var(--gold-500); background: var(--white); box-shadow: var(--shadow-sm); }
+    .avatar-img {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold-500); flex-shrink: 0; background: var(--navy-800);
+    }
+    .avatar-lg { width: 92px; height: 92px; }
+    .badge-year {
+      display: inline-block;
+      background: var(--navy-900);
+      color: var(--gold-200);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .badge-cat {
+      display: inline-block;
+      background: #FEF3C7;
+      color: var(--navy-900);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .form-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--navy-900); margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      font-size: 14px;
+      background: var(--white);
+      color: var(--text-main);
+    }
+    .form-control:focus { outline: none; border-color: var(--navy-900); box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.12); }
+    .check-row { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: #334155; cursor: pointer; }
+    .check-row input { margin-top: 3px; width: 16px; height: 16px; }
+
+    .preview-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px dashed #94A3B8;
+    }
+    .preview-box img {
+      width: 84px; height: 84px; border-radius: 12px; object-fit: cover;
+      border: 2px solid var(--gold-500);
+    }
+
+    /* Gallery Card */
+    .gallery-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-photo {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: var(--navy-900);
+      display: block;
+    }
+    .gallery-body { padding: 15px; }
+    .gallery-foot {
+      padding: 10px 15px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Filter Bar */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: var(--white);
+      color: var(--navy-900);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--navy-900); color: var(--gold-200); border-color: var(--navy-900); }
+
+    /* Developer Card */
+    .dev-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .dev-card { flex-direction: row; text-align: left; }
+    }
+    .dev-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid var(--gold-500);
+      flex-shrink: 0;
+      background: var(--navy-800);
+    }
+
+    /* Toast & Loading */
+    .loading-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy-900);
+      color: var(--gold-200);
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--gold-500);
+    }
+    .loading-banner.show { display: flex; }
+    .spinner {
+      width: 18px; height: 18px;
+      border: 3px solid rgba(247, 229, 158, 0.3);
+      border-top-color: var(--gold-400);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast-box {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: var(--navy-900);
+      color: var(--white);
+      border-left: 4px solid var(--gold-500);
+      padding: 12px 15px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .toast.error { background: #7F1D1D; border-left-color: #FCA5A5; }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--navy-900);
+      color: #E2E8F0;
+      border-top: 4px solid var(--gold-500);
+      padding: 36px 16px 20px;
+      font-size: 13px;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
+    footer h4 { color: var(--gold-400); font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .empty-box { text-align: center; padding: 28px 16px; background: #F8FAFC; border-radius: 12px; border: 1px dashed #CBD5E1; color: var(--text-muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div><strong>ALUMNI SMPN 1 CISAGA</strong> — Satu Almamater, Beribu Kenangan, Tetap Bersaudara.</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="status-pill">
+          <span class="dot" id="dbDot"></span>
+          <span id="dbStatusText">Memeriksa Supabase...</span>
+        </span>
+        <span class="status-pill" id="authStatusText">Pengunjung Publik</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER & NAVIGASI -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <button type="button" class="brand-link" onclick="navigate('home')">
+        <img
+          src="https://iili.io/oozgad7.png"
+          alt="Logo ALUMNI SMPN 1 CISAGA"
+          class="brand-logo"
+          onerror="this.onerror=null;this.src='/1001952294.png';"
+        />
+        <div>
+          <div class="brand-title">ALUMNI SMPN 1 CISAGA</div>
+          <div class="brand-slogan">&ldquo;Satu Almamater, Beribu Kenangan, Tetap Bersaudara.&rdquo;</div>
+        </div>
+      </button>
+
+      <nav class="desktop-nav" id="desktopNav">
+        <button type="button" class="nav-btn active" data-page="home" onclick="navigate('home')">Beranda</button>
+        <button type="button" class="nav-btn" data-page="cohorts" onclick="navigate('cohorts')">Angkatan</button>
+        <button type="button" class="nav-btn" data-page="register" onclick="navigate('register')">Daftar Alumni</button>
+        <button type="button" class="nav-btn" data-page="gallery" onclick="navigate('gallery')">Galeri</button>
+        <button type="button" class="nav-btn" data-page="stories" onclick="navigate('stories')">Cerita</button>
+        <button type="button" class="nav-btn" data-page="events" onclick="navigate('events')">Reuni & Info</button>
+        <button type="button" class="nav-btn" data-page="profile" onclick="navigate('profile')">Profil & Akun</button>
+        <button type="button" class="nav-btn" data-page="admin" onclick="navigate('admin')">Admin</button>
+      </nav>
+
+      <button type="button" class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button type="button" data-page="home" onclick="navigate('home')">Beranda</button>
+      <button type="button" data-page="cohorts" onclick="navigate('cohorts')">Angkatan</button>
+      <button type="button" data-page="register" onclick="navigate('register')">Daftar Alumni</button>
+      <button type="button" data-page="gallery" onclick="navigate('gallery')">Galeri</button>
+      <button type="button" data-page="stories" onclick="navigate('stories')">Cerita</button>
+      <button type="button" data-page="events" onclick="navigate('events')">Reuni & Info</button>
+      <button type="button" data-page="profile" onclick="navigate('profile')">Profil & Akun</button>
+      <button type="button" data-page="admin" onclick="navigate('admin')">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" style="padding-top:16px;">
+      <div class="loading-banner" id="loadingBanner">
+        <div class="spinner"></div>
+        <span id="loadingText">Memuat data dari Supabase...</span>
+      </div>
+    </div>
+
+    <!-- 1. BERANDA -->
+    <section id="page-home" class="page-section active">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">
+              <img
+                src="https://iili.io/oozgad7.png"
+                alt="Logo"
+                style="width:20px;height:20px;border-radius:50%;object-fit:cover;"
+                onerror="this.style.display='none';"
+              />
+              <span>Portal Resmi Lintas Angkatan • Kec. Cisaga, Kab. Ciamis</span>
+            </div>
+            <h1>ALUMNI <span>SMPN 1 CISAGA</span></h1>
+            <div class="hero-quote">&ldquo;Satu Almamater, Beribu Kenangan, Tetap Bersaudara.&rdquo;</div>
+            <p class="lead">
+              Platform silaturahmi digital alumni seluruh angkatan SMP Negeri 1 Cisaga untuk mempererat persaudaraan, mendokumentasikan foto dan cerita kenangan, serta membangun database alumni yang terus berkembang.
+            </p>
+            <div class="cta-row">
+              <button type="button" class="btn btn-gold" onclick="navigate('register')">DAFTAR SEBAGAI ALUMNI</button>
+              <button type="button" class="btn btn-outline-light" onclick="navigate('cohorts')">JELAJAHI ANGKATAN</button>
+            </div>
+          </div>
+
+          <div class="building-box">
+            <img
+              src="https://lh3.googleusercontent.com/d/1fMPEEEGo3r8mxDv0BBO7ubPnhqKzaD6m=w1200"
+              alt="Gedung SMP Negeri 1 Cisaga"
+              onerror="this.onerror=null;this.src='/poto smpn 1 cisaga.jpeg';"
+            />
+            <div class="building-caption">Gedung SMP Negeri 1 Cisaga • Kabupaten Ciamis</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Statistik -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🎓</div>
+            <div>
+              <div class="stat-label">Jumlah Angkatan</div>
+              <div class="stat-value" id="statCohorts">0</div>
+              <div class="stat-sub">Tahun kelulusan dinamis</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div>
+              <div class="stat-label">Alumni Terdaftar</div>
+              <div class="stat-value" id="statAlumni">0</div>
+              <div class="stat-sub">Tampil otomatis per angkatan</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📸</div>
+            <div>
+              <div class="stat-label">Galeri & Cerita</div>
+              <div class="stat-value" id="statMedia">0 / 0</div>
+              <div class="stat-sub">Kenangan & agenda reuni</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sambutan Keluarga Besar -->
+        <div class="card card-gold welcome-text">
+          <span class="section-tag">Sambutan Resmi</span>
+          <h2 class="section-title">Sambutan Keluarga Besar Alumni SMP Negeri 1 Cisaga</h2>
+          <p>Selamat datang di wadah silaturahmi digital keluarga besar alumni SMP Negeri 1 Cisaga.</p>
+          <p>Berbeda angkatan, berbeda cerita, tetapi kita pernah berada di tempat yang sama, menimba ilmu, menjalin persahabatan, dan mengukir kenangan.</p>
+          <p>Melalui platform ini, mari kita satukan kembali tali persaudaraan, mengenang masa-masa sekolah, mempererat komunikasi, serta membangun kebersamaan antargenerasi alumni.</p>
+          <p>Karena sejauh apa pun langkah kita dan selama apa pun waktu berlalu, SMP Negeri 1 Cisaga akan selalu menjadi bagian dari cerita hidup kita.</p>
+          <p><strong>Satu Almamater, Beribu Kenangan, Tetap Bersaudara.</strong></p>
+          <div class="welcome-sign">Keluarga Besar Alumni SMP Negeri 1 Cisaga</div>
+        </div>
+
+        <!-- Pengumuman Terbaru -->
+        <div class="card">
+          <span class="section-tag">Informasi Penting</span>
+          <h2 class="section-title">Pengumuman Terbaru</h2>
+          <div id="homeAnnouncementsList" class="grid-2"></div>
+        </div>
+
+        <!-- Pengembang -->
+        <div class="card card-gold">
+          <div class="dev-card">
+            <img
+              src="https://iili.io/oozrQcB.png"
+              alt="Foto Pengembang Eti, S.Pd.SD"
+              class="dev-avatar"
+              onerror="this.onerror=null;this.src='/1001951461.png';"
+            />
+            <div>
+              <span class="section-tag">Pengembang Portal Alumni</span>
+              <h2 class="section-title" style="margin-bottom:4px;">Eti, S.Pd.SD</h2>
+              <p class="muted">
+                Pengembang & penggerak portal digital <strong>ALUMNI SMPN 1 CISAGA</strong> guna menghubungkan alumni lintas generasi secara terbuka, aman, dan berkelanjutan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alumni Terbaru -->
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <div>
+              <span class="section-tag">Direktori Terbaru</span>
+              <h2 class="section-title" style="margin-bottom:0;">Alumni Terbaru yang Bergabung</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="navigate('cohorts')">Lihat Semua Angkatan →</button>
+          </div>
+          <div id="homeLatestAlumni" class="grid-3"></div>
+        </div>
+
+        <!-- Galeri & Reuni Singkat -->
+        <div class="grid-2">
+          <div class="card">
+            <span class="section-tag">Dokumentasi</span>
+            <h2 class="section-title">Galeri Kenangan</h2>
+            <div id="homeGalleryPreview" class="grid-2"></div>
+          </div>
+          <div class="card">
+            <span class="section-tag">Agenda Silaturahmi</span>
+            <h2 class="section-title">Informasi Reuni Terbaru</h2>
+            <div id="homeEventsPreview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DAFTAR ANGKATAN & PENCARIAN NAMA -->
+    <section id="page-cohorts" class="page-section">
+      <div class="container">
+        <div class="card card-gold">
+          <span class="section-tag">Sistem Angkatan Dinamis</span>
+          <h1 class="section-title">Daftar Angkatan & Pencarian Alumni</h1>
+          <p class="muted" style="margin-bottom:16px;">
+            Tidak ada batasan tahun kelulusan maupun jumlah angkatan. Tambahkan tahun baru kapan saja jika belum tersedia.
+          </p>
+
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label for="searchAlumniInput">Cari Nama Alumni / Tahun / Domisili</label>
+              <input
+                type="text"
+                id="searchAlumniInput"
+                class="form-control"
+                placeholder="Ketik nama alumni, kelas, atau tahun kelulusan..."
+                oninput="renderCohortsAndDirectory()"
+              />
+            </div>
+            <div class="form-group">
+              <label for="filterCohortSelect">Filter Tahun Angkatan</label>
+              <select id="filterCohortSelect" class="form-control" onchange="renderCohortsAndDirectory()">
+                <option value="ALL">Semua Angkatan</option>
+              </select>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border-soft);margin:14px 0;" />
+
+          <form onsubmit="handleCreateCohort(event)" class="form-grid form-grid-2">
+            <div class="form-group">
+              <label for="newCohortYear">Tambah Tahun Angkatan Baru</label>
+              <input type="number" id="newCohortYear" class="form-control" min="1960" max="2100" placeholder="Contoh: 2014 atau 2025" required />
+            </div>
+            <div class="form-group">
+              <label for="newCohortDesc">Keterangan Singkat Angkatan (Opsional)</label>
+              <input type="text" id="newCohortDesc" class="form-control" placeholder="Contoh: Keluarga besar lulusan tahun 2014" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-gold">+ Tambah Angkatan & Buat Halaman</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="cohortsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 3. FORMULIR PENDAFTARAN ALUMNI MANDIRI -->
+    <section id="page-register" class="page-section">
+      <div class="container">
+        <div class="card card-gold" style="max-width:860px;margin:0 auto;">
+          <span class="section-tag">Pendaftaran Mandiri</span>
+          <h1 class="section-title">Formulir Pendaftaran Alumni SMPN 1 Cisaga</h1>
+          <p class="muted" style="margin-bottom:18px;">
+            Setelah menekan tombol <strong>SIMPAN</strong>, data langsung tersimpan ke Supabase dan profil langsung tampil di halaman angkatannya tanpa menunggu persetujuan admin.
+          </p>
+
+          <div id="registerAuthNotice" class="empty-box" style="margin-bottom:18px;">
+            Untuk menyimpan pendaftaran ke database Supabase secara aman, silakan masuk menggunakan akun email Anda di menu <strong>Profil & Akun</strong> terlebih dahulu.
+          </div>
+
+          <form id="registerForm" onsubmit="handleRegisterAlumni(event)">
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="regFullName">Nama Lengkap *</label>
+                <input type="text" id="regFullName" class="form-control" required placeholder="Nama lengkap sesuai ijazah / panggilan" />
+              </div>
+
+              <div class="form-group">
+                <label for="regYearMode">Tahun Kelulusan *</label>
+                <select id="regYearMode" class="form-control" onchange="toggleRegYearInput()" style="margin-bottom:8px;">
+                  <option value="existing">Pilih tahun kelulusan yang sudah ada</option>
+                  <option value="new">Tambah tahun kelulusan baru</option>
+                </select>
+                <select id="regExistingYear" class="form-control"></select>
+                <input
+                  type="number"
+                  id="regCustomYear"
+                  class="form-control"
+                  min="1960"
+                  max="2100"
+                  placeholder="Masukkan tahun kelulusan baru (misal: 2018)"
+                  style="display:none;margin-top:8px;"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regPhotoFile">Foto Profil (Wajib • Upload dari HP / Galeri, Maks. 3 MB, JPG/PNG/WEBP) *</label>
+              <input type="file" id="regPhotoFile" class="form-control" accept="image/jpeg,image/png,image/webp" required onchange="handleRegPhotoPreview(event)" />
+              <div class="preview-box" id="regPhotoPreviewBox" style="display:none;">
+                <img id="regPhotoImg" src="" alt="Pratinjau Foto Profil" />
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:var(--navy-900);">Pratinjau Foto Siap Diunggah</div>
+                  <div class="muted" id="regPhotoMeta">-</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="regLastClass">Kelas Terakhir (Opsional)</label>
+                <input type="text" id="regLastClass" class="form-control" placeholder="Contoh: IX-A" />
+              </div>
+              <div class="form-group">
+                <label for="regDomicile">Domisili (Opsional)</label>
+                <input type="text" id="regDomicile" class="form-control" placeholder="Contoh: Cisaga, Ciamis" />
+              </div>
+              <div class="form-group">
+                <label for="regOccupation">Pekerjaan (Opsional)</label>
+                <input type="text" id="regOccupation" class="form-control" placeholder="Contoh: Guru, Wirausaha, ASN" />
+              </div>
+              <div class="form-group">
+                <label for="regSocial">Akun Facebook atau Instagram (Opsional)</label>
+                <input type="text" id="regSocial" class="form-control" placeholder="@username_ig atau Nama Facebook" />
+              </div>
+              <div class="form-group">
+                <label for="regWhatsapp">Nomor WhatsApp (Opsional • Privat secara default)</label>
+                <input type="text" id="regWhatsapp" class="form-control" placeholder="08xxxxxxxxxx" />
+                <label class="check-row" style="margin-top:6px;">
+                  <input type="checkbox" id="regShareWhatsapp" />
+                  <span>Izinkan nomor WhatsApp tampil di profil publik</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Email Kontak (Opsional • Privat secara default)</label>
+                <input type="email" id="regEmail" class="form-control" placeholder="email@contoh.com" />
+                <label class="check-row" style="margin-top:6px;">
+                  <input type="checkbox" id="regShareEmail" />
+                  <span>Izinkan email tampil di profil publik</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regStory">Cerita Kenangan Selama Bersekolah (Opsional)</label>
+              <textarea id="regStory" class="form-control" rows="3" placeholder="Bagikan kenangan masa sekolah di SMP Negeri 1 Cisaga..."></textarea>
+            </div>
+
+            <div class="form-group" style="background:#FFFBEB;padding:12px;border-radius:12px;border:1px solid rgba(212,175,55,0.45);">
+              <label class="check-row">
+                <input type="checkbox" id="regConsent" required />
+                <span><strong>Persetujuan Penggunaan Data dan Foto *</strong>: Saya menyetujui data profil dan foto yang saya unggah disimpan dan ditampilkan sesuai pengaturan privasi di portal ALUMNI SMPN 1 CISAGA.</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-navy" style="width:100%;">SIMPAN PENDAFTARAN ALUMNI</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALERI FOTO KENANGAN -->
+    <section id="page-gallery" class="page-section">
+      <div class="container">
+        <div class="card card-gold">
+          <span class="section-tag">Dokumentasi Foto</span>
+          <h1 class="section-title">Galeri Foto Kenangan Setiap Angkatan</h1>
+          <p class="muted" style="margin-bottom:16px;">
+            Foto berdasarkan angkatan, masa sekolah, reuni, kegiatan, dan pertemuan lintas angkatan. Foto langsung tampil setelah disimpan.
+          </p>
+
+          <form onsubmit="handleUploadGallery(event)" class="form-grid form-grid-2">
+            <div class="form-group">
+              <label for="galTitle">Judul Kenangan *</label>
+              <input type="text" id="galTitle" class="form-control" required placeholder="Contoh: Silaturahmi Angkatan 2012" />
+            </div>
+            <div class="form-group">
+              <label for="galCategory">Kategori Foto *</label>
+              <select id="galCategory" class="form-control" required>
+                <option value="Angkatan">Angkatan</option>
+                <option value="Foto Masa Sekolah">Foto Masa Sekolah</option>
+                <option value="Foto Reuni">Foto Reuni</option>
+                <option value="Foto Kegiatan">Foto Kegiatan</option>
+                <option value="Pertemuan Lintas Angkatan">Pertemuan Lintas Angkatan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="galYear">Tahun Angkatan (Kosongkan jika Lintas Angkatan)</label>
+              <input type="number" id="galYear" class="form-control" min="1960" max="2100" placeholder="Contoh: 2012" />
+            </div>
+            <div class="form-group">
+              <label for="galPhotoFile">Pilih Foto dari HP / Perangkat (Maks. 4 MB) *</label>
+              <input type="file" id="galPhotoFile" class="form-control" accept="image/jpeg,image/png,image/webp" required />
+            </div>
+            <div class="form-group" style="grid-column:1 / -1;">
+              <label for="galCaption">Keterangan Foto *</label>
+              <input type="text" id="galCaption" class="form-control" required placeholder="Tuliskan cerita singkat mengenai foto ini..." />
+            </div>
+            <div style="grid-column:1 / -1;">
+              <button type="submit" class="btn btn-gold">Unggah Foto ke Galeri</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="filter-bar" id="galleryCategoryChips">
+          <button type="button" class="chip active" data-cat="ALL" onclick="setGalleryCategory('ALL')">Semua</button>
+          <button type="button" class="chip" data-cat="Angkatan" onclick="setGalleryCategory('Angkatan')">Angkatan</button>
+          <button type="button" class="chip" data-cat="Foto Masa Sekolah" onclick="setGalleryCategory('Foto Masa Sekolah')">Foto Masa Sekolah</button>
+          <button type="button" class="chip" data-cat="Foto Reuni" onclick="setGalleryCategory('Foto Reuni')">Foto Reuni</button>
+          <button type="button" class="chip" data-cat="Foto Kegiatan" onclick="setGalleryCategory('Foto Kegiatan')">Foto Kegiatan</button>
+          <button type="button" class="chip" data-cat="Pertemuan Lintas Angkatan" onclick="setGalleryCategory('Pertemuan Lintas Angkatan')">Pertemuan Lintas Angkatan</button>
+        </div>
+
+        <div id="galleryGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. CERITA ALUMNI -->
+    <section id="page-stories" class="page-section">
+      <div class="container">
+        <div class="card card-gold">
+          <span class="section-tag">Catatan & Kenangan</span>
+          <h1 class="section-title">Cerita Alumni SMPN 1 Cisaga</h1>
+          <p class="muted" style="margin-bottom:16px;">
+            Bagikan kenangan masa sekolah, perjalanan hidup, pengalaman reuni, atau pesan untuk teman seangkatan. Anda dapat mengedit atau menghapus cerita milik sendiri.
+          </p>
+
+          <form onsubmit="handleSaveStory(event)">
+            <input type="hidden" id="editStoryId" />
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="storyTitle">Judul Cerita *</label>
+                <input type="text" id="storyTitle" class="form-control" required placeholder="Judul cerita Anda..." />
+              </div>
+              <div class="form-group">
+                <label for="storyCategory">Kategori Cerita *</label>
+                <select id="storyCategory" class="form-control" required>
+                  <option value="Kenangan Masa Sekolah">Kenangan Masa Sekolah</option>
+                  <option value="Cerita Perjalanan Hidup">Cerita Perjalanan Hidup</option>
+                  <option value="Pengalaman Reuni">Pengalaman Reuni</option>
+                  <option value="Pesan untuk Teman Seangkatan">Pesan untuk Teman Seangkatan</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="storyYear">Tahun Angkatan Penulis</label>
+              <input type="number" id="storyYear" class="form-control" min="1960" max="2100" placeholder="Contoh: 2012" />
+            </div>
+            <div class="form-group">
+              <label for="storyContent">Isi Cerita *</label>
+              <textarea id="storyContent" class="form-control" rows="4" required placeholder="Tuliskan cerita lengkap di sini..."></textarea>
+            </div>
+            <div class="cta-row">
+              <button type="submit" class="btn btn-navy" id="storySubmitBtn">Simpan Cerita</button>
+              <button type="button" class="btn btn-outline" id="storyCancelBtn" style="display:none;" onclick="resetStoryForm()">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="storiesList"></div>
+      </div>
+    </section>
+
+    <!-- 6. AGENDA REUNI & PENGUMUMAN -->
+    <section id="page-events" class="page-section">
+      <div class="container">
+        <div class="card card-gold">
+          <span class="section-tag">Agenda Silaturahmi</span>
+          <h1 class="section-title">Agenda Reuni & Kegiatan Alumni</h1>
+          <div id="eventsList"></div>
+        </div>
+
+        <div class="card">
+          <span class="section-tag">Informasi Resmi</span>
+          <h2 class="section-title">Pengumuman Keluarga Besar Alumni</h2>
+          <div id="announcementsList" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROFIL ALUMNI & AUTENTIKASI AKUN -->
+    <section id="page-profile" class="page-section">
+      <div class="container">
+        <!-- Login / Magic Link / OTP -->
+        <div class="card card-gold" style="max-width:780px;margin:0 auto 22px;">
+          <span class="section-tag">Supabase Authentication</span>
+          <h1 class="section-title">Akun Alumni & Login (Email / Magic Link / OTP)</h1>
+          <div id="authSessionBox"></div>
+
+          <form onsubmit="handleSendMagicLink(event)" class="form-grid form-grid-2" style="margin-top:14px;">
+            <div class="form-group">
+              <label for="authEmailInput">Email Akun Alumni</label>
+              <input type="email" id="authEmailInput" class="form-control" required placeholder="nama@email.com" />
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+              <button type="submit" class="btn btn-gold" style="width:100%;">Kirim Tautan Masuk / OTP</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Detail & Edit Profil Alumni -->
+        <div id="profileDetailBox" style="max-width:860px;margin:0 auto;"></div>
+      </div>
+    </section>
+
+    <!-- 8. DASHBOARD ADMIN -->
+    <section id="page-admin" class="page-section">
+      <div class="container">
+        <div class="card card-gold">
+          <span class="section-tag">Moderasi & Pengelolaan</span>
+          <h1 class="section-title">Dashboard Admin ALUMNI SMPN 1 CISAGA</h1>
+          <div id="adminAccessGate"></div>
+        </div>
+
+        <div id="adminWorkspace" style="display:none;">
+          <div class="stats-grid" style="margin-top:0;">
+            <div class="stat-card">
+              <div class="stat-icon">🎓</div>
+              <div>
+                <div class="stat-label">Total Angkatan</div>
+                <div class="stat-value" id="adminStatCohorts">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">👥</div>
+              <div>
+                <div class="stat-label">Total Alumni</div>
+                <div class="stat-value" id="adminStatAlumni">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🚩</div>
+              <div>
+                <div class="stat-label">Laporan Konten</div>
+                <div class="stat-value" id="adminStatReports">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Tambah Agenda Reuni -->
+            <div class="card">
+              <h2 class="section-title">Buat Agenda Reuni</h2>
+              <form onsubmit="handleCreateEvent(event)">
+                <div class="form-group">
+                  <label for="evtTitle">Nama Kegiatan *</label>
+                  <input type="text" id="evtTitle" class="form-control" required placeholder="Contoh: Reuni Akbar Lintas Angkatan" />
+                </div>
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label for="evtDate">Tanggal *</label>
+                    <input type="date" id="evtDate" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="evtTime">Waktu</label>
+                    <input type="text" id="evtTime" class="form-control" placeholder="08:30 WIB - Selesai" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="evtLocation">Lokasi *</label>
+                  <input type="text" id="evtLocation" class="form-control" required placeholder="Kampus SMP Negeri 1 Cisaga" />
+                </div>
+                <div class="form-group">
+                  <label for="evtOrganizer">Penyelenggara *</label>
+                  <input type="text" id="evtOrganizer" class="form-control" required placeholder="Panitia Alumni SMPN 1 Cisaga" />
+                </div>
+                <div class="form-group">
+                  <label for="evtDesc">Keterangan Kegiatan *</label>
+                  <textarea id="evtDesc" class="form-control" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-navy">Simpan Agenda Reuni</button>
+              </form>
+            </div>
+
+            <!-- Tambah Pengumuman -->
+            <div class="card">
+              <h2 class="section-title">Buat Pengumuman</h2>
+              <form onsubmit="handleCreateAnnouncement(event)">
+                <div class="form-group">
+                  <label for="annTitle">Judul Pengumuman *</label>
+                  <input type="text" id="annTitle" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="annContent">Isi Pengumuman *</label>
+                  <textarea id="annContent" class="form-control" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold">Publikasikan Pengumuman</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Moderasi Laporan & Data Alumni -->
+          <div class="card">
+            <h2 class="section-title">Laporan Konten Masuk</h2>
+            <div id="adminReportsList"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">Pengelolaan Data Alumni</h2>
+            <div id="adminAlumniList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <img
+            src="https://iili.io/oozgad7.png"
+            alt="Logo ALUMNI SMPN 1 CISAGA"
+            class="brand-logo"
+            onerror="this.onerror=null;this.src='/1001952294.png';"
+          />
+          <div>
+            <div style="font-weight:900;color:#fff;font-size:15px;">ALUMNI SMPN 1 CISAGA</div>
+            <div style="color:var(--gold-200);font-style:italic;font-size:12px;">&ldquo;Satu Almamater, Beribu Kenangan, Tetap Bersaudara.&rdquo;</div>
+          </div>
+        </div>
+        <p style="color:#CBD5E1;">
+          Portal silaturahmi digital alumni lintas angkatan SMP Negeri 1 Cisaga, Kabupaten Ciamis, Jawa Barat.
+        </p>
+      </div>
+
+      <div>
+        <h4>Menu Utama</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <a href="#home" onclick="event.preventDefault();navigate('home');">• Beranda</a>
+          <a href="#cohorts" onclick="event.preventDefault();navigate('cohorts');">• Angkatan</a>
+          <a href="#register" onclick="event.preventDefault();navigate('register');">• Daftar Alumni</a>
+          <a href="#gallery" onclick="event.preventDefault();navigate('gallery');">• Galeri</a>
+          <a href="#stories" onclick="event.preventDefault();navigate('stories');">• Cerita</a>
+          <a href="#events" onclick="event.preventDefault();navigate('events');">• Reuni & Info</a>
+          <a href="#profile" onclick="event.preventDefault();navigate('profile');">• Profil & Akun</a>
+          <a href="#admin" onclick="event.preventDefault();navigate('admin');">• Admin</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Pengembang & Kontak</h4>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <img
+            src="https://iili.io/oozrQcB.png"
+            alt="Eti, S.Pd.SD"
+            class="dev-avatar"
+            style="width:46px;height:46px;border-width:2px;"
+            onerror="this.onerror=null;this.src='/1001951461.png';"
+          />
+          <div>
+            <div style="font-weight:800;color:#fff;">Eti, S.Pd.SD</div>
+            <div style="font-size:12px;color:var(--gold-200);">Pengembang Portal Alumni</div>
+          </div>
+        </div>
+        <p style="color:#CBD5E1;">Sekretariat Alumni SMPN 1 Cisaga</p>
+        <p style="color:#CBD5E1;">Kec. Cisaga, Kab. Ciamis, Jawa Barat</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="yearNow"></span> ALUMNI SMPN 1 CISAGA • Dikembangkan oleh Eti, S.Pd.SD.
+    </div>
+  </footer>
+
+  <div class="toast-box" id="toastBox"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI SUPABASE (GANTI DENGAN URL & ANON/PUBLISHABLE KEY ANDA)
+    // Jangan pernah menaruh service_role key di dalam file HTML ini.
+    // =========================================================================
+    const SUPABASE_URL = 'https://GANTI-DENGAN-PROJECT-REF-ANDA.supabase.co';
+    const SUPABASE_ANON_KEY = 'GANTI-DENGAN-SUPABASE-ANON-PUBLIC-KEY-ANDA';
+
+    const isSupabaseConfigured =
+      !SUPABASE_URL.includes('GANTI-DENGAN-') &&
+      !SUPABASE_ANON_KEY.includes('GANTI-DENGAN-');
+
+    const supabaseClient = isSupabaseConfigured && window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    // State Aplikasi
+    const state = {
+      user: null,
+      adminRole: null, // 'super_admin' | 'admin_manager' | null
+      cohorts: [],
+      profiles: [],
+      gallery: [],
+      stories: [],
+      events: [],
+      announcements: [],
+      reports: [],
+      selectedProfileId: null,
+      galleryCategory: 'ALL'
+    };
+
+    // Data contoh berlabel DEMO jika Supabase belum dikonfigurasi
+    const DEMO_DATA = {
+      cohorts: [
+        { id: 'demo-c-2008', graduation_year: 2008, title: 'Angkatan 2008', description: 'Keluarga besar lulusan tahun 2008 (DEMO)' },
+        { id: 'demo-c-2012', graduation_year: 2012, title: 'Angkatan 2012', description: 'Keluarga besar lulusan tahun 2012 (DEMO)' },
+        { id: 'demo-c-2016', graduation_year: 2016, title: 'Angkatan 2016', description: 'Keluarga besar lulusan tahun 2016 (DEMO)' }
+      ],
+      profiles: [
+        {
+          id: 'demo-p-1',
+          user_id: 'demo-u-1',
+          full_name: 'Rizky Pratama (DEMO)',
+          graduation_year: 2012,
+          last_class: 'IX-A',
+          domicile: 'Cisaga, Ciamis',
+          occupation: 'Pengembang Sistem',
+          social_media: '@rizky.cisaga',
+          whatsapp: '081234567890',
+          email: 'rizky@contoh.id',
+          share_whatsapp: false,
+          share_email: false,
+          story: 'Kenangan belajar bersama dan kebersamaan saat kegiatan sekolah di Cisaga (DEMO).',
+          avatar_url: 'https://iili.io/oozgad7.png'
+        },
+        {
+          id: 'demo-p-2',
+          user_id: 'demo-u-2',
+          full_name: 'Nadia Kusuma (DEMO)',
+          graduation_year: 2016,
+          last_class: 'IX-C',
+          domicile: 'Ciamis',
+          occupation: 'Tenaga Kesehatan',
+          social_media: '@nadia.k',
+          whatsapp: '085212345678',
+          email: 'nadia@contoh.id',
+          share_whatsapp: true,
+          share_email: false,
+          story: 'Selalu bangga menjadi bagian dari keluarga besar SMPN 1 Cisaga (DEMO).',
+          avatar_url: 'https://iili.io/oozgad7.png'
+        }
+      ],
+      gallery: [
+        {
+          id: 'demo-g-1',
+          title: 'Gedung & Suasana Almamater (DEMO)',
+          category: 'Foto Masa Sekolah',
+          graduation_year: 2012,
+          caption: 'Dokumentasi kenangan masa sekolah di SMP Negeri 1 Cisaga (DEMO).',
+          photo_url: 'https://lh3.googleusercontent.com/d/1fMPEEEGo3r8mxDv0BBO7ubPnhqKzaD6m=w1200',
+          uploaded_by: 'demo-u-1',
+          is_hidden: false
+        },
+        {
+          id: 'demo-g-2',
+          title: 'Silaturahmi Lintas Angkatan (DEMO)',
+          category: 'Pertemuan Lintas Angkatan',
+          graduation_year: null,
+          caption: 'Mempererat tali persaudaraan lintas generasi alumni (DEMO).',
+          photo_url: 'https://iili.io/oozgad7.png',
+          uploaded_by: 'demo-u-2',
+          is_hidden: false
+        }
+      ],
+      stories: [
+        {
+          id: 'demo-s-1',
+          author_id: 'demo-u-1',
+          author_name: 'Rizky Pratama (DEMO)',
+          graduation_year: 2012,
+          category: 'Kenangan Masa Sekolah',
+          title: 'Jejak Langkah di SMPN 1 Cisaga (DEMO)',
+          content: 'Persahabatan yang terjalin di bangku SMP menjadi penguat silaturahmi hingga kini.'
+        }
+      ],
+      events: [
+        {
+          id: 'demo-e-1',
+          title: 'Silaturahmi & Reuni Alumni SMPN 1 Cisaga (DEMO)',
+          event_date: '2027-01-17',
+          event_time: '08:30 WIB - Selesai',
+          location: 'SMP Negeri 1 Cisaga, Kab. Ciamis',
+          organizer: 'Keluarga Besar Alumni SMPN 1 Cisaga',
+          description: 'Temu kangen lintas angkatan, ramah tamah, dan silaturahmi keluarga besar.'
+        }
+      ],
+      announcements: [
+        {
+          id: 'demo-a-1',
+          title: 'Portal Digital ALUMNI SMPN 1 CISAGA (DEMO)',
+          content: 'Silakan daftarkan profil mandiri, tambahkan tahun angkatan jika belum ada, dan bagikan cerita kenangan Anda.'
+        }
+      ],
+      reports: [
+        {
+          id: 'demo-r-1',
+          target_type: 'gallery',
+          target_title: 'Contoh Laporan Moderasi (DEMO)',
+          reason: 'Pemeriksaan kesesuaian konten',
+          status: 'pending'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // UTILITAS UI: TOAST, LOADING, NAVIGASI
+    // =========================================================================
+    function showToast(message, isError = false) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = 'toast' + (isError ? ' error' : '');
+      el.textContent = message;
+      box.appendChild(el);
+      setTimeout(() => { el.remove(); }, 4200);
+    }
+
+    function setLoading(show, text = 'Memuat data dari Supabase...') {
+      const banner = document.getElementById('loadingBanner');
+      const label = document.getElementById('loadingText');
+      label.textContent = text;
+      banner.classList.toggle('show', Boolean(show));
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function navigate(pageId) {
+      document.querySelectorAll('.page-section').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === 'page-' + pageId);
+      });
+      document.querySelectorAll('#desktopNav .nav-btn, #mobileDrawer button').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      document.getElementById('mobileDrawer').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    }
+
+    // =========================================================================
+    // AUTENTIKASI SUPABASE
+    // =========================================================================
+    async function initAuth() {
+      const dot = document.getElementById('dbDot');
+      const dbText = document.getElementById('dbStatusText');
+
+      if (!isSupabaseConfigured || !supabaseClient) {
+        dot.classList.remove('live');
+        dbText.textContent = 'Mode DEMO (Isi SUPABASE_URL & ANON KEY)';
+        renderAuthUI();
+        return;
+      }
+
+      dot.classList.add('live');
+      dbText.textContent = 'Terhubung ke Supabase';
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      state.user = session?.user || null;
+      await fetchAdminRole();
+      renderAuthUI();
+
+      supabaseClient.auth.onAuthStateChange(async (_event, newSession) => {
+        state.user = newSession?.user || null;
+        await fetchAdminRole();
+        renderAuthUI();
+        await loadAllData();
+      });
+    }
+
+    async function fetchAdminRole() {
+      state.adminRole = null;
+      if (!supabaseClient || !state.user) return;
+      const { data, error } = await supabaseClient
+        .from('admin_roles')
+        .select('role, is_active')
+        .eq('user_id', state.user.id)
+        .eq('is_active', true)
+        .maybeSingle();
+      if (!error && data) {
+        state.adminRole = data.role;
+      }
+    }
+
+    async function handleSendMagicLink(event) {
+      event.preventDefault();
+      const email = document.getElementById('authEmailInput').value.trim();
+      if (!email) return;
+
+      if (!supabaseClient) {
+        showToast('Konfigurasikan SUPABASE_URL dan SUPABASE_ANON_KEY terlebih dahulu untuk login email.', true);
+        return;
+      }
+
+      setLoading(true, 'Mengirim tautan login / OTP ke email...');
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: window.location.href }
+      });
+      setLoading(false);
+
+      if (error) {
+        showToast('Gagal mengirim tautan masuk: ' + error.message, true);
+      } else {
+        showToast('Tautan masuk / kode OTP telah dikirim ke ' + email + '. Periksa kotak masuk email Anda.');
+      }
+    }
+
+    async function handleSignOut() {
+      if (!supabaseClient) return;
+      await supabaseClient.auth.signOut();
+      state.user = null;
+      state.adminRole = null;
+      renderAuthUI();
+      showToast('Anda telah keluar dari sesi akun.');
+    }
+
+    function renderAuthUI() {
+      const authStatus = document.getElementById('authStatusText');
+      const box = document.getElementById('authSessionBox');
+      const regNotice = document.getElementById('registerAuthNotice');
+
+      if (state.user) {
+        authStatus.textContent = 'Login: ' + state.user.email + (state.adminRole ? ' (' + state.adminRole + ')' : '');
+        box.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#ECFDF5;border:1px solid #A7F3D0;padding:14px;border-radius:12px;">
+            <div>
+              <div style="font-weight:800;color:#065F46;">Akun Terautentikasi: ${escapeHtml(state.user.email)}</div>
+              <div class="muted">Peran: ${state.adminRole ? escapeHtml(state.adminRole) : 'Alumni Terdaftar'}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="handleSignOut()">Keluar</button>
+          </div>
+        `;
+        regNotice.style.display = 'none';
+      } else {
+        authStatus.textContent = 'Pengunjung Publik';
+        box.innerHTML = `
+          <div style="background:#F8FAFC;border:1px solid var(--border-soft);padding:14px;border-radius:12px;">
+            <div style="font-weight:700;color:var(--navy-900);">Anda sedang melihat sebagai Pengunjung Publik</div>
+            <p class="muted">Halaman publik dapat diakses tanpa login. Untuk mendaftar sebagai alumni, mengunggah foto, atau mengedit profil sendiri, masukkan email Anda untuk menerima tautan masuk / OTP.</p>
+          </div>
+        `;
+        regNotice.style.display = 'block';
+      }
+
+      renderProfileDetail();
+      renderAdminGate();
+    }
+
+    // =========================================================================
+    // MEMUAT DATA DARI SUPABASE POSTGRESQL
+    // =========================================================================
+    async function loadAllData() {
+      if (!isSupabaseConfigured || !supabaseClient) {
+        state.cohorts = [...DEMO_DATA.cohorts];
+        state.profiles = [...DEMO_DATA.profiles];
+        state.gallery = [...DEMO_DATA.gallery];
+        state.stories = [...DEMO_DATA.stories];
+        state.events = [...DEMO_DATA.events];
+        state.announcements = [...DEMO_DATA.announcements];
+        state.reports = [...DEMO_DATA.reports];
+        state.selectedProfileId = state.profiles[0]?.id || null;
+        renderEverything();
+        return;
+      }
+
+      setLoading(true, 'Mengambil data alumni, angkatan, galeri, dan agenda...');
+      try {
+        const [cohRes, profRes, galRes, stoRes, evtRes, annRes] = await Promise.all([
+          supabaseClient.from('cohorts').select('*').order('graduation_year', { ascending: false }),
+          supabaseClient.from('public_alumni_profiles').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('gallery').select('*').eq('is_hidden', false).order('created_at', { ascending: false }),
+          supabaseClient.from('stories').select('*').eq('is_hidden', false).order('created_at', { ascending: false }),
+          supabaseClient.from('events').select('*').order('event_date', { ascending: true }),
+          supabaseClient.from('announcements').select('*').order('created_at', { ascending: false })
+        ]);
+
+        if (cohRes.error) throw cohRes.error;
+        if (profRes.error) throw profRes.error;
+        if (galRes.error) throw galRes.error;
+        if (stoRes.error) throw stoRes.error;
+        if (evtRes.error) throw evtRes.error;
+        if (annRes.error) throw annRes.error;
+
+        state.cohorts = cohRes.data || [];
+        state.profiles = profRes.data || [];
+        state.gallery = galRes.data || [];
+        state.stories = stoRes.data || [];
+        state.events = evtRes.data || [];
+        state.announcements = annRes.data || [];
+
+        if (!state.selectedProfileId && state.profiles.length > 0) {
+          state.selectedProfileId = state.profiles[0].id;
+        }
+
+        if (state.adminRole) {
+          const repRes = await supabaseClient.from('reports').select('*').order('created_at', { ascending: false });
+          if (!repRes.error) state.reports = repRes.data || [];
+        }
+
+        renderEverything();
+      } catch (err) {
+        showToast('Gagal memuat data dari Supabase: ' + err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderEverything() {
+      populateCohortSelectors();
+      renderHome();
+      renderCohortsAndDirectory();
+      renderGallery();
+      renderStories();
+      renderEventsAndAnnouncements();
+      renderProfileDetail();
+      renderAdminGate();
+    }
+
+    function populateCohortSelectors() {
+      const years = [...new Set(state.cohorts.map((c) => Number(c.graduation_year)))].sort((a, b) => b - a);
+      const filterSelect = document.getElementById('filterCohortSelect');
+      const regSelect = document.getElementById('regExistingYear');
+
+      const currentFilter = filterSelect.value || 'ALL';
+      filterSelect.innerHTML = '<option value="ALL">Semua Angkatan (' + years.length + ')</option>' +
+        years.map((y) => `<option value="${y}">Angkatan ${y}</option>`).join('');
+      if ([...filterSelect.options].some((o) => o.value === currentFilter)) {
+        filterSelect.value = currentFilter;
+      }
+
+      const currentReg = regSelect.value;
+      regSelect.innerHTML = years.length
+        ? years.map((y) => `<option value="${y}">Angkatan ${y}</option>`).join('')
+        : '<option value="2025">Angkatan 2025</option>';
+      if (currentReg && [...regSelect.options].some((o) => o.value === currentReg)) {
+        regSelect.value = currentReg;
+      }
+    }
+
+    // =========================================================================
+    // RENDER BERANDA
+    // =========================================================================
+    function renderHome() {
+      document.getElementById('statCohorts').textContent = state.cohorts.length;
+      document.getElementById('statAlumni').textContent = state.profiles.length;
+      document.getElementById('statMedia').textContent = `${state.gallery.length} / ${state.stories.length}`;
+
+      const annBox = document.getElementById('homeAnnouncementsList');
+      annBox.innerHTML = state.announcements.length
+        ? state.announcements.slice(0, 4).map((a) => `
+            <div style="padding:14px;border-radius:12px;background:#F8FAFC;border:1px solid var(--border-soft);">
+              <div style="font-weight:800;color:var(--navy-900);margin-bottom:4px;">${escapeHtml(a.title)}</div>
+              <p class="muted">${escapeHtml(a.content)}</p>
+            </div>
+          `).join('')
+        : '<div class="empty-box">Belum ada pengumuman.</div>';
+
+      const alumBox = document.getElementById('homeLatestAlumni');
+      alumBox.innerHTML = state.profiles.length
+        ? state.profiles.slice(0, 6).map((p) => `
+            <div class="alumni-item" onclick="openProfile('${escapeHtml(p.id)}')">
+              <img src="${escapeHtml(p.avatar_url || 'https://iili.io/oozgad7.png')}" alt="${escapeHtml(p.full_name)}" class="avatar-img" onerror="this.onerror=null;this.src='https://iili.io/oozgad7.png';" />
+              <div>
+                <span class="badge-year">Angkatan ${escapeHtml(p.graduation_year)}</span>
+                <div style="font-weight:800;color:var(--navy-900);">${escapeHtml(p.full_name)}</div>
+                <div class="muted">${escapeHtml(p.occupation || 'Alumni SMPN 1 Cisaga')}${p.domicile ? ' • ' + escapeHtml(p.domicile) : ''}</div>
+              </div>
+            </div>
+          `).join('')
+        : '<div class="empty-box">Belum ada alumni terdaftar.</div>';
+
+      const galBox = document.getElementById('homeGalleryPreview');
+      galBox.innerHTML = state.gallery.length
+        ? state.gallery.slice(0, 2).map((g) => `
+            <div class="gallery-card">
+              <img src="${escapeHtml(g.photo_url || 'https://iili.io/oozgad7.png')}" alt="${escapeHtml(g.title)}" class="gallery-photo" style="height:130px;" onerror="this.onerror=null;this.src='https://iili.io/oozgad7.png';" />
+              <div class="gallery-body">
+                <div style="font-weight:800;font-size:13px;color:var(--navy-900);">${escapeHtml(g.title)}</div>
+                <div class="muted" style="font-size:12px;">${escapeHtml(g.category)}</div>
+              </div>
+            </div>
+          `).join('')
+        : '<div class="empty-box">Belum ada foto galeri.</div>';
+
+      const evtBox = document.getElementById('homeEventsPreview');
+      evtBox.innerHTML = state.events.length
+        ? state.events.slice(0, 2).map((e) => `
+            <div style="padding:14px;border-radius:12px;border-left:4px solid var(--gold-500);background:#F8FAFC;margin-bottom:10px;">
+              <div style="font-weight:800;color:var(--navy-900);">${escapeHtml(e.title)}</div>
+              <div class="muted">📅 ${escapeHtml(e.event_date)} • 📍 ${escapeHtml(e.location)}</div>
+              <p class="muted" style="margin-top:6px;">${escapeHtml(e.description)}</p>
+            </div>
+          `).join('')
+        : '<div class="empty-box">Belum ada agenda reuni.</div>';
+    }
+
+    // =========================================================================
+    // ANGKATAN DINAMIS & PENCARIAN NAMA ALUMNI
+    // =========================================================================
+    async function ensureCohortInDb(year, description = '') {
+      const numYear = parseInt(year, 10);
+      if (!numYear || numYear < 1960 || numYear > 2100) {
+        throw new Error('Tahun kelulusan tidak valid.');
+      }
+
+      const existing = state.cohorts.find((c) => Number(c.graduation_year) === numYear);
+      if (existing) return existing;
+
+      const newCohort = {
+        id: 'local-c-' + numYear + '-' + Date.now(),
+        graduation_year: numYear,
+        title: 'Angkatan ' + numYear,
+        description: description || `Keluarga besar alumni SMP Negeri 1 Cisaga tahun kelulusan ${numYear}.`
+      };
+
+      if (supabaseClient) {
+        if (!state.user) throw new Error('Silakan login melalui menu Profil & Akun untuk menambah angkatan baru.');
+        const { data, error } = await supabaseClient
+          .from('cohorts')
+          .insert({
+            graduation_year: numYear,
+            title: newCohort.title,
+            description: newCohort.description,
+            created_by: state.user.id
+          })
+          .select()
+          .single();
+        if (error) throw error;
+        state.cohorts.unshift(data);
+        return data;
+      }
+
+      state.cohorts.unshift(newCohort);
+      return newCohort;
+    }
+
+    async function handleCreateCohort(event) {
+      event.preventDefault();
+      const yr = parseInt(document.getElementById('newCohortYear').value, 10);
+      const desc = document.getElementById('newCohortDesc').value.trim();
+
+      try {
+        setLoading(true, 'Menambahkan angkatan baru...');
+        await ensureCohortInDb(yr, desc);
+        document.getElementById('newCohortYear').value = '';
+        document.getElementById('newCohortDesc').value = '';
+        populateCohortSelectors();
+        renderCohortsAndDirectory();
+        renderHome();
+        showToast(`Angkatan ${yr} berhasil dibuat!`);
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderCohortsAndDirectory() {
+      const q = (document.getElementById('searchAlumniInput').value || '').trim().toLowerCase();
+      const selectedYear = document.getElementById('filterCohortSelect').value;
+
+      const cohortsToShow = state.cohorts
+        .filter((c) => selectedYear === 'ALL' || String(c.graduation_year) === String(selectedYear))
+        .sort((a, b) => Number(b.graduation_year) - Number(a.graduation_year));
+
+      const container = document.getElementById('cohortsContainer');
+      if (!cohortsToShow.length) {
+        container.innerHTML = '<div class="card"><div class="empty-box">Belum ada angkatan sesuai filter.</div></div>';
+        return;
+      }
+
+      container.innerHTML = cohortsToShow.map((c) => {
+        const members = state.profiles.filter((p) => {
+          const sameYear = Number(p.graduation_year) === Number(c.graduation_year);
+          if (!sameYear) return false;
+          if (!q) return true;
+          return (
+            String(p.full_name || '').toLowerCase().includes(q) ||
+            String(p.graduation_year || '').includes(q) ||
+            String(p.domicile || '').toLowerCase().includes(q) ||
+            String(p.occupation || '').toLowerCase().includes(q) ||
+            String(p.last_class || '').toLowerCase().includes(q)
+          );
+        });
+
+        const membersHtml = members.length
+          ? `<div class="grid-3">` + members.map((m) => `
+              <div class="alumni-item" onclick="openProfile('${escapeHtml(m.id)}')">
+                <img src="${escapeHtml(m.avatar_url || 'https://iili.io/oozgad7.png')}" alt="${escapeHtml(m.full_name)}" class="avatar-img" onerror="this.onerror=null;this.src='https://iili.io/oozgad7.png';" />
+                <div>
+                  <div style="font-weight:800;color:var(--navy-900);">${escapeHtml(m.full_name)}</div>
+                  <div class="muted">${m.last_class ? 'Kelas ' + escapeHtml(m.last_class) + ' • ' : ''}${escapeHtml(m.occupation || 'Alumni')}</div>
+                  ${m.domicile ? `<div class="muted">📍 ${escapeHtml(m.domicile)}</div>` : ''}
+                </div>
+              </div>
+            `).join('') + `</div>`
+          : `<div class="empty-box">Belum ada alumni ditampilkan pada Angkatan ${escapeHtml(c.graduation_year)} dengan kata kunci ini.</div>`;
+
+        return `
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div>
+                <span class="badge-year">Tahun Kelulusan ${escapeHtml(c.graduation_year)}</span>
+                <h2 class="section-title" style="margin-bottom:2px;">${escapeHtml(c.title)}</h2>
+                <p class="muted">${escapeHtml(c.description || '')}</p>
+              </div>
+              <span class="badge-cat">${members.length} Alumni Terdaftar</span>
+            </div>
+            ${membersHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // PENDAFTARAN ALUMNI MANDIRI & UPLOAD FOTO KE SUPABASE STORAGE
+    // =========================================================================
+    function toggleRegYearInput() {
+      const mode = document.getElementById('regYearMode').value;
+      const existingEl = document.getElementById('regExistingYear');
+      const customEl = document.getElementById('regCustomYear');
+      if (mode === 'new') {
+        existingEl.style.display = 'none';
+        customEl.style.display = 'block';
+        customEl.required = true;
+      } else {
+        existingEl.style.display = 'block';
+        customEl.style.display = 'none';
+        customEl.required = false;
+      }
+    }
+
+    function handleRegPhotoPreview(event) {
+      const file = event.target.files?.[0];
+      const box = document.getElementById('regPhotoPreviewBox');
+      if (!file) {
+        box.style.display = 'none';
+        return;
+      }
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        showToast('Format foto harus JPG, PNG, atau WEBP.', true);
+        event.target.value = '';
+        box.style.display = 'none';
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        showToast('Ukuran foto maksimal 3 MB.', true);
+        event.target.value = '';
+        box.style.display = 'none';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('regPhotoImg').src = reader.result;
+        document.getElementById('regPhotoMeta').textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+        box.style.display = 'flex';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function uploadImageToBucket(bucketName, file) {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const uniqueName = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}.${ext || 'jpg'}`;
+      const path = state.user ? `${state.user.id}/${uniqueName}` : `public/${uniqueName}`;
+
+      const { error: uploadErr } = await supabaseClient.storage
+        .from(bucketName)
+        .upload(path, file, { cacheControl: '3600', upsert: false });
+      if (uploadErr) throw uploadErr;
+
+      const { data } = supabaseClient.storage.from(bucketName).getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    async function handleRegisterAlumni(event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById('regFullName').value.trim();
+      const mode = document.getElementById('regYearMode').value;
+      const year = mode === 'new'
+        ? parseInt(document.getElementById('regCustomYear').value, 10)
+        : parseInt(document.getElementById('regExistingYear').value, 10);
+      const file = document.getElementById('regPhotoFile').files?.[0];
+      const consent = document.getElementById('regConsent').checked;
+
+      if (!fullName || !year || !file || !consent) {
+        showToast('Lengkapi nama, tahun kelulusan, foto profil, dan centang persetujuan.', true);
+        return;
+      }
+
+      try {
+        setLoading(true, 'Menyimpan pendaftaran & mengunggah foto...');
+        const cohort = await ensureCohortInDb(year);
+
+        let avatarUrl = document.getElementById('regPhotoImg').src;
+        let userId = 'demo-user-session';
+
+        if (supabaseClient) {
+          if (!state.user) {
+            throw new Error('Silakan login terlebih dahulu di menu Profil & Akun untuk menyimpan ke database.');
+          }
+          userId = state.user.id;
+          avatarUrl = await uploadImageToBucket('alumni-profiles', file);
+
+          const payload = {
+            user_id: state.user.id,
+            cohort_id: cohort.id,
+            graduation_year: year,
+            full_name: fullName,
+            avatar_url: avatarUrl,
+            last_class: document.getElementById('regLastClass').value.trim() || null,
+            domicile: document.getElementById('regDomicile').value.trim() || null,
+            occupation: document.getElementById('regOccupation').value.trim() || null,
+            social_media: document.getElementById('regSocial').value.trim() || null,
+            whatsapp: document.getElementById('regWhatsapp').value.trim() || null,
+            email: document.getElementById('regEmail').value.trim() || state.user.email,
+            share_whatsapp: document.getElementById('regShareWhatsapp').checked,
+            share_email: document.getElementById('regShareEmail').checked,
+            story: document.getElementById('regStory').value.trim() || null,
+            consent_given: true,
+            is_hidden: false
+          };
+
+          const { data, error } = await supabaseClient.from('profiles').insert(payload).select().single();
+          if (error) throw error;
+          state.profiles.unshift(data);
+          state.selectedProfileId = data.id;
+        } else {
+          const localProfile = {
+            id: 'local-p-' + Date.now(),
+            user_id: userId,
+            full_name: fullName,
+            graduation_year: year,
+            last_class: document.getElementById('regLastClass').value.trim(),
+            domicile: document.getElementById('regDomicile').value.trim(),
+            occupation: document.getElementById('regOccupation').value.trim(),
+            social_media: document.getElementById('regSocial').value.trim(),
+            whatsapp: document.getElementById('regWhatsapp').value.trim(),
+            email: document.getElementById('regEmail').value.trim(),
+            share_whatsapp: document.getElementById('regShareWhatsapp').checked,
+            share_email: document.getElementById('regShareEmail').checked,
+            story: document.getElementById('regStory').value.trim(),
+            avatar_url: avatarUrl
+          };
+          state.profiles.unshift(localProfile);
+          state.selectedProfileId = localProfile.id;
+        }
+
+        document.getElementById('registerForm').reset();
+        document.getElementById('regPhotoPreviewBox').style.display = 'none';
+        toggleRegYearInput();
+        renderEverything();
+        showToast(`Pendaftaran berhasil! Profil ${fullName} langsung tampil di Angkatan ${year}.`);
+        navigate('cohorts');
+      } catch (err) {
+        showToast('Gagal menyimpan pendaftaran: ' + err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // =========================================================================
+    // PROFIL ALUMNI, EDIT & HAPUS MILIK SENDIRI, PRIVASI KONTAK
+    // =========================================================================
+    function openProfile(profileId) {
+      state.selectedProfileId = profileId;
+      renderProfileDetail();
+      navigate('profile');
+    }
+
+    function renderProfileDetail() {
+      const box = document.getElementById('profileDetailBox');
+      if (!state.profiles.length) {
+        box.innerHTML = '<div class="card"><div class="empty-box">Belum ada profil alumni.</div></div>';
+        return;
+      }
+
+      const p = state.profiles.find((item) => item.id === state.selectedProfileId) || state.profiles[0];
+      const isOwner = Boolean(state.user && p.user_id === state.user.id);
+
+      const waDisplay = p.share_whatsapp && p.whatsapp
+        ? `<span style="color:var(--success);font-weight:700;">${escapeHtml(p.whatsapp)}</span>`
+        : `<span class="muted">Privat (Tidak dibagikan)</span>`;
+
+      const emailDisplay = p.share_email && p.email
+        ? `<span style="color:var(--success);font-weight:700;">${escapeHtml(p.email)}</span>`
+        : `<span class="muted">Privat (Tidak dibagikan)</span>`;
+
+      box.innerHTML = `
+        <div class="card card-gold">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+            <span class="section-tag" style="margin:0;">Profil Alumni</span>
+            <select class="form-control" style="max-width:260px;" onchange="openProfile(this.value)">
+              ${state.profiles.map((item) => `<option value="${escapeHtml(item.id)}" ${item.id === p.id ? 'selected' : ''}>${escapeHtml(item.full_name)} (${escapeHtml(item.graduation_year)})</option>`).join('')}
+            </select>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:18px;">
+            <img src="${escapeHtml(p.avatar_url || 'https://iili.io/oozgad7.png')}" alt="${escapeHtml(p.full_name)}" class="avatar-img avatar-lg" onerror="this.onerror=null;this.src='https://iili.io/oozgad7.png';" />
+            <div>
+              <span class="badge-year">Angkatan ${escapeHtml(p.graduation_year)}</span>
+              <h2 class="section-title" style="margin-bottom:4px;">${escapeHtml(p.full_name)}</h2>
+              <div class="muted">${escapeHtml(p.occupation || 'Alumni SMPN 1 Cisaga')}${p.domicile ? ' • ' + escapeHtml(p.domicile) : ''}</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div style="background:#F8FAFC;padding:14px;border-radius:12px;border:1px solid var(--border-soft);">
+              <div style="font-weight:800;color:var(--navy-900);margin-bottom:6px;">Detail Akademik & Domisili</div>
+              <p class="muted">Tahun Kelulusan: <strong>${escapeHtml(p.graduation_year)}</strong></p>
+              ${p.last_class ? `<p class="muted">Kelas Terakhir: <strong>${escapeHtml(p.last_class)}</strong></p>` : ''}
+              ${p.domicile ? `<p class="muted">Domisili: <strong>${escapeHtml(p.domicile)}</strong></p>` : ''}
+              ${p.occupation ? `<p class="muted">Pekerjaan: <strong>${escapeHtml(p.occupation)}</strong></p>` : ''}
+              ${p.social_media ? `<p class="muted">Media Sosial: <strong>${escapeHtml(p.social_media)}</strong></p>` : ''}
+            </div>
+
+            <div style="background:#F8FAFC;padding:14px;border-radius:12px;border:1px solid var(--border-soft);">
+              <div style="font-weight:800;color:var(--navy-900);margin-bottom:6px;">Kontak (Sesuai Izin Pemilik)</div>
+              <p class="muted">WhatsApp: ${waDisplay}</p>
+              <p class="muted">Email: ${emailDisplay}</p>
+            </div>
+          </div>
+
+          ${p.story ? `
+            <div style="background:#FFFBEB;padding:14px;border-radius:12px;border:1px solid rgba(212,175,55,0.45);margin-bottom:16px;">
+              <div style="font-weight:800;color:var(--navy-900);font-size:13px;margin-bottom:4px;">Cerita Kenangan</div>
+              <p style="font-style:italic;color:#334155;">&ldquo;${escapeHtml(p.story)}&rdquo;</p>
+            </div>
+          ` : ''}
+
+          ${isOwner ? `
+            <div style="border-top:1px solid var(--border-soft);padding-top:16px;margin-top:12px;">
+              <h3 style="font-size:16px;font-weight:800;color:var(--navy-900);margin-bottom:10px;">Edit Profil Milik Anda</h3>
+              <form onsubmit="handleUpdateOwnProfile(event, '${escapeHtml(p.id)}')">
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="editProfName" class="form-control" value="${escapeHtml(p.full_name)}" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Kelas Terakhir</label>
+                    <input type="text" id="editProfClass" class="form-control" value="${escapeHtml(p.last_class || '')}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Domisili</label>
+                    <input type="text" id="editProfDomicile" class="form-control" value="${escapeHtml(p.domicile || '')}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Pekerjaan</label>
+                    <input type="text" id="editProfOcc" class="form-control" value="${escapeHtml(p.occupation || '')}" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Cerita Kenangan</label>
+                  <textarea id="editProfStory" class="form-control" rows="2">${escapeHtml(p.story || '')}</textarea>
+                </div>
+                <div class="form-grid form-grid-2" style="margin-bottom:12px;">
+                  <label class="check-row">
+                    <input type="checkbox" id="editShareWa" ${p.share_whatsapp ? 'checked' : ''} />
+                    <span>Tampilkan Nomor WhatsApp</span>
+                  </label>
+                  <label class="check-row">
+                    <input type="checkbox" id="editShareEmail" ${p.share_email ? 'checked' : ''} />
+                    <span>Tampilkan Email</span>
+                  </label>
+                </div>
+                <div class="cta-row">
+                  <button type="submit" class="btn btn-navy btn-sm">Simpan Perubahan</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="handleDeleteOwnProfile('${escapeHtml(p.id)}')">Hapus Profil Saya</button>
+                </div>
+              </form>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    async function handleUpdateOwnProfile(event, profileId) {
+      event.preventDefault();
+      const target = state.profiles.find((p) => p.id === profileId);
+      if (!target || !state.user || target.user_id !== state.user.id) {
+        showToast('Anda hanya dapat mengubah profil milik sendiri.', true);
+        return;
+      }
+
+      const updates = {
+        full_name: document.getElementById('editProfName').value.trim(),
+        last_class: document.getElementById('editProfClass').value.trim() || null,
+        domicile: document.getElementById('editProfDomicile').value.trim() || null,
+        occupation: document.getElementById('editProfOcc').value.trim() || null,
+        story: document.getElementById('editProfStory').value.trim() || null,
+        share_whatsapp: document.getElementById('editShareWa').checked,
+        share_email: document.getElementById('editShareEmail').checked
+      };
+
+      try {
+        setLoading(true, 'Menyimpan perubahan profil...');
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient
+            .from('profiles')
+            .update(updates)
+            .eq('id', profileId)
+            .eq('user_id', state.user.id)
+            .select()
+            .single();
+          if (error) throw error;
+          state.profiles = state.profiles.map((item) => (item.id === profileId ? data : item));
+        } else {
+          state.profiles = state.profiles.map((item) => (item.id === profileId ? { ...item, ...updates } : item));
+        }
+        renderEverything();
+        showToast('Profil berhasil diperbarui.');
+      } catch (err) {
+        showToast('Gagal memperbarui profil: ' + err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function handleDeleteOwnProfile(profileId) {
+      const target = state.profiles.find((p) => p.id === profileId);
+      if (!target || !state.user || target.user_id !== state.user.id) {
+        showToast('Hanya pemilik profil yang dapat menghapus data ini.', true);
+        return;
+      }
+      if (!confirm('Yakin ingin menghapus data profil Anda?')) return;
+
+      try {
+        setLoading(true, 'Menghapus profil...');
+        if (supabaseClient) {
+          const { error } = await supabaseClient
+            .from('profiles')
+            .delete()
+            .eq('id', profileId)
+            .eq('user_id', state.user.id);
+          if (error) throw error;
+        }
+        state.profiles = state.profiles.filter((item) => item.id !== profileId);
+        state.selectedProfileId = state.profiles[0]?.id || null;
+        renderEverything();
+        showToast('Data profil berhasil dihapus.');
+      } catch (err) {
+        showToast('Gagal menghapus profil: ' + err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // =========================================================================
+    // GALERI FOTO KENANGAN & PELAPORAN KONTEN
+    // =========================================================================
+    function setGalleryCategory(cat) {
+      state.galleryCategory = cat;
+      document.querySelectorAll('#galleryCategoryChips .chip').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderGallery();
+    }
+
+    async function handleUploadGallery(event) {
+      event.preventDefault();
+      const title = document.getElementById('galTitle').value.trim();
+      const category = document.getElementById('galCategory').value;
+      const yearRaw = document.getElementById('galYear').value.trim();
+      const year = yearRaw ? parseInt(yearRaw, 10) : null;
+      const caption = document.getElementById('galCaption').value.trim();
+      const file = document.getElementById('galPhotoFile').files?.[0];
+
+      if (!file) {
+        showToast('Pilih foto terlebih dahulu.', true);
+        return;
+      }
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        showToast('Gunakan format gambar JPG, PNG, atau WEBP.', true);
+        return;
+      }
+      if (file.size > 4 * 1024 * 1024) {
+        showToast('Ukuran foto maksimal 4 MB.', true);
+        return;
+      }
+
+      try {
+        setLoading(true, 'Mengunggah foto ke galeri...');
+        let photoUrl = 'https://iili.io/oozgad7.png';
+        if (supabaseClient) {
+          if (!state.user) throw new Error('Silakan login terlebih dahulu di menu Profil & Akun untuk mengunggah foto.');
+          photoUrl = await uploadImageToBucket('alumni-gallery', file);
+          const matchedCohort = year ? state.cohorts.find((c) => Number(c.graduation_year) === year) : null;
+
+          const { data, error } = await supabaseClient
+            .from('gallery')
+            .insert({
+              uploaded_by: state.user.id,
+              cohort_id: matchedCohort ? matchedCohort.id : null,
+              graduation_year: year,
+              category,
+              title,
+              caption,
+              photo_url: photoUrl,
+              is_hidden: false
+            })
+            .select()
+            .single();
+          if (error) throw error;
+          state.gallery.unshift(data);
+        } else {
+          const readerDataUrl = await new Promise((resolve) => {
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.readAsDataURL(file);
+          });
+          state.gallery.unshift({
+            id: 'local-g-' + Date.now(),
+            title,
+            category,
+            graduation_year: year,
+            caption,
+            photo_url: readerDataUrl,
+            uploaded_by: 'local',
+            is_hidden: false
+          });
+        }
+
+        event.target.reset();
+        renderGallery();
+        renderHome();
+        showToast('Foto kenangan berhasil disimpan dan tampil di galeri!');
+      } catch (err) {
+        showToast('Gagal mengunggah foto: ' + err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const items = state.gallery.filter((g) => {
+        if (g.is_hidden) return false;
+        return state.galleryCategory === 'ALL' || g.category === state.galleryCategory;
+      });
+
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty-box" style="grid-column:1 / -1;">Belum ada foto untuk kategori ini.</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map((g) => `
+        <div class="gallery-card">
+          <div>
+            <img src="${escapeHtml(g.photo_url || 'https://iili.io/oozgad7.png')}" alt="${escapeHtml(g.title)}" class="gallery-photo" onerror="this.onerror=null;this.src='https://iili.io/oozgad7.png';" />
+            <div class="gallery-body">
+              <span class="badge-cat">${escapeHtml(g.category)}${g.graduation_year ? ' • Angkatan ' + escapeHtml(g.graduation_year) : ''}</span>
+              <h3 style="font-size:16px;font-weight:800;color:var(--navy-900);margin:6px 0 4px;">${escapeHtml(g.title)}</h3>
+              <p class="muted">${escapeHtml(g.caption)}</p>
+            </div>
+          </div>
+          <div class="gallery-foot">
+            <span>Galeri Alumni</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="reportContent('gallery', '${escapeHtml(g.id)}', '${escapeHtml(g.title)}')">🚩 Laporkan</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function reportContent(targetType, targetId, targetTitle) {
+      const reason = prompt(`Laporkan konten "${targetTitle}". Tuliskan alasan pelaporan:`);
+      if (!reason || !reason.trim()) return;
+
+      try {
+        if (supabaseClient) {
+          const { error } = await supabaseClient.from('reports').insert({
+            reporter_id: state.user ? state.user.id : null,
+            target_type: targetType,
+            target_id: targetId,
+            reason: reason.trim(),
+            status: 'pending'
+          });
+          if (error) throw error;
+        } else {
+          state.reports.unshift({
+            id: 'local-r-' + Date.now(),
+            target_type: targetType,
+            target_title: targetTitle,
+            reason: reason.trim(),
+            status: 'pending'
+          });
+        }
+        renderAdminGate();
+        showToast('Laporan konten telah dikirim ke admin.');
+      } catch (err) {
+        showToast('Gagal mengirim laporan: ' + err.message, true);
+      }
+    }
+
+    // =========================================================================
+    // CERITA ALUMNI (BUAT, EDIT, HAPUS MILIK SENDIRI)
+    // =========================================================================
+    function resetStoryForm() {
+      document.getElementById('editStoryId').value = '';
+      document.getElementById('storyTitle').value = '';
+      document.getElementById('storyCategory').value = 'Kenangan Masa Sekolah';
+      document.getElementById('storyYear').value = '';
+      document.getElementById('storyContent').value = '';
+      document.getElementById('storySubmitBtn').textContent = 'Simpan Cerita';
+      document.getElementById('storyCancelBtn').style.display = 'none';
+    }
+
+    function startEditStory(storyId) {
+      const st = state.stories.find((s) => s.id === storyId);
+      if (!st) return;
+      if (supabaseClient && (!state.user || st.author_id !== state.user.id)) {
+        showToast('Anda hanya dapat mengedit cerita milik sendiri.', true);
+        return;
+      }
+      document.getElementById('editStoryId').value = st.id;
+      document.getElementById('storyTitle').value = st.title;
+      document.getElementById('storyCategory').value = st.category;
+      document.getElementById('storyYear').value = st.graduation_year || '';
+      document.getElementById('storyContent').value = st.content;
+      document.getElementById('storySubmitBtn').textContent = 'Perbarui Cerita';
+      document.getElementById('storyCancelBtn').style.display = 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function handleSaveStory(event) {
+      event.preventDefault();
+      const editId = document.getElementById('editStoryId').value;
+      const title = document.getElementById('storyTitle').value.trim();
+      const category = document.getElementById('storyCategory').value;
+      const yearRaw = document.getElementById('storyYear').value.trim();
+      const year = yearRaw ? parseInt(yearRaw, 10) : null;
+      const content = document.getElementById('storyContent').value.trim();
+
+      try {
+        setLoading(true, 'Menyimpan cerita...');
+        if (supabaseClient) {
+          if (!state.user) throw new Error('Silakan login melalui menu Profil & Akun untuk menulis atau mengedit cerita.');
+          const authorName = state.user.email;
+
+          if (editId) {
+            const { data, error } = await supabaseClient
+              .from('stories')
+              .update({ title, category, graduation_year: year, content })
+              .eq('id', editId)
+              .eq('author_id', state.user.id)
+              .select()
+              .single();
+            if (error) throw error;
+            state.stories = state.stories.map((s) => (s.id === editId ? data : s));
+          } else {
+            const { data, error } = await supabaseClient
+              .from('stories')
+              .insert({
+                author_id: state.user.id,
+                author_name: authorName,
+                graduation_year: year,
+                category,
+                title,
+                content,
+                is_hidden: false
+              })
+              .select()
+              .single();
+            if (error) throw error;
+            state.stories.unshift(data);
+          }
+        } else {
+          if (editId) {
+            state.stories = state.stories.map((s) =>
+              s.id === editId ? { ...s, title, category, graduation_year: year, content } : s
+            );
+          } else {
+            state.stories.unshift({
+              id: 'local-s-' + Date.now(),
+              author_id: 'local-user',
+              author_name: 'Alumni (Mode DEMO)',
+              graduation_year: year,
+              category,
+              title,
+              content
+            });
+          }
+        }
+
+        resetStoryForm();
+        renderStories();
+        renderHome();
+        showToast('Cerita berhasil disimpan!');
+      } catch (err) {
+        showToast('Gagal menyimpan cerita: ' + err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function handleDeleteStory(storyId) {
+      const st = state.stories.find((s) => s.id === storyId);
+      if (!st) return;
+      if (supabaseClient && (!state.user || (st.author_id !== state.user.id && !state.adminRole))) {
+        showToast('Anda tidak memiliki izin menghapus cerita ini.', true);
+        return;
+      }
+      if (!confirm('Hapus cerita ini?')) return;
+
+      try {
+        setLoading(true, 'Menghapus cerita...');
+        if (supabaseClient) {
+          const { error } = await supabaseClient.from('stories').delete().eq('id', storyId);
+          if (error) throw error;
+        }
+        state.stories = state.stories.filter((s) => s.id !== storyId);
+        renderStories();
+        renderHome();
+        showToast('Cerita dihapus.');
+      } catch (err) {
+        showToast('Gagal menghapus cerita: ' + err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderStories() {
+      const list = document.getElementById('storiesList');
+      if (!state.stories.length) {
+        list.innerHTML = '<div class="card"><div class="empty-box">Belum ada cerita alumni.</div></div>';
+        return;
+      }
+
+      list.innerHTML = state.stories.map((s) => {
+        const canModify = !supabaseClient || (state.user && (s.author_id === state.user.id || Boolean(state.adminRole)));
+        return `
+          <div class="card">
+            <span class="badge-cat">${escapeHtml(s.category)}${s.graduation_year ? ' • Angkatan ' + escapeHtml(s.graduation_year) : ''}</span>
+            <h3 style="font-size:18px;font-weight:800;color:var(--navy-900);margin:8px 0 6px;">${escapeHtml(s.title)}</h3>
+            <p style="color:#334155;margin-bottom:12px;white-space:pre-line;">${escapeHtml(s.content)}</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border-soft);padding-top:10px;">
+              <span class="muted">Oleh: <strong>${escapeHtml(s.author_name || 'Alumni')}</strong></span>
+              <div class="cta-row">
+                ${canModify ? `<button type="button" class="btn btn-outline btn-sm" onclick="startEditStory('${escapeHtml(s.id)}')">Edit</button>` : ''}
+                ${canModify ? `<button type="button" class="btn btn-danger btn-sm" onclick="handleDeleteStory('${escapeHtml(s.id)}')">Hapus</button>` : ''}
+                <button type="button" class="btn btn-outline btn-sm" onclick="reportContent('story', '${escapeHtml(s.id)}', '${escapeHtml(s.title)}')">🚩 Laporkan</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // AGENDA REUNI & PENGUMUMAN
+    // =========================================================================
+    function renderEventsAndAnnouncements() {
+      const evtBox = document.getElementById('eventsList');
+      evtBox.innerHTML = state.events.length
+        ? state.events.map((e) => `
+            <div style="padding:16px;border-radius:14px;background:#F8FAFC;border:1px solid var(--border-soft);border-left:5px solid var(--gold-500);margin-bottom:14px;">
+              <h3 style="font-size:18px;font-weight:800;color:var(--navy-900);">${escapeHtml(e.title)}</h3>
+              <div class="muted" style="margin:6px 0;">📅 ${escapeHtml(e.event_date)} ${e.event_time ? '• 🕒 ' + escapeHtml(e.event_time) : ''} • 📍 ${escapeHtml(e.location)}</div>
+              <div style="font-size:13px;font-weight:700;color:var(--navy-800);margin-bottom:6px;">Penyelenggara: ${escapeHtml(e.organizer)}</div>
+              <p style="color:#334155;">${escapeHtml(e.description)}</p>
+            </div>
+          `).join('')
+        : '<div class="empty-box">Belum ada agenda reuni terjadwal.</div>';
+
+      const annBox = document.getElementById('announcementsList');
+      annBox.innerHTML = state.announcements.length
+        ? state.announcements.map((a) => `
+            <div style="padding:16px;border-radius:14px;background:#F8FAFC;border:1px solid var(--border-soft);">
+              <h3 style="font-size:16px;font-weight:800;color:var(--navy-900);margin-bottom:6px;">${escapeHtml(a.title)}</h3>
+              <p class="muted">${escapeHtml(a.content)}</p>
+            </div>
+          `).join('')
+        : '<div class="empty-box">Belum ada pengumuman.</div>';
+    }
+
+    // =========================================================================
+    // DASHBOARD ADMIN
+    // =========================================================================
+    function renderAdminGate() {
+      const gate = document.getElementById('adminAccessGate');
+      const workspace = document.getElementById('adminWorkspace');
+
+      const isAuthorizedAdmin = Boolean(state.adminRole) || !supabaseClient;
+      if (!isAuthorizedAdmin) {
+        gate.innerHTML = `
+          <div class="empty-box">
+            Akses Dashboard Admin terbatas untuk akun yang memiliki peran <strong>super_admin</strong> atau <strong>admin_manager</strong> di tabel <code>admin_roles</code>. Silakan login dengan akun admin di menu <strong>Profil & Akun</strong>.
+          </div>
+        `;
+        workspace.style.display = 'none';
+        return;
+      }
+
+      gate.innerHTML = `
+        <div style="background:#ECFDF5;border:1px solid #A7F3D0;padding:12px 16px;border-radius:12px;font-size:13px;color:#065F46;font-weight:700;">
+          Status Akses Admin: ${supabaseClient ? escapeHtml(state.adminRole) + ' (' + escapeHtml(state.user?.email || '') + ')' : 'Pratinjau Mode DEMO (Belum terhubung ke Supabase)'}
+        </div>
+      `;
+      workspace.style.display = 'block';
+
+      document.getElementById('adminStatCohorts').textContent = state.cohorts.length;
+      document.getElementById('adminStatAlumni').textContent = state.profiles.length;
+      document.getElementById('adminStatReports').textContent = state.reports.length;
+
+      const repBox = document.getElementById('adminReportsList');
+      repBox.innerHTML = state.reports.length
+        ? state.reports.map((r) => `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#F8FAFC;border:1px solid var(--border-soft);margin-bottom:10px;">
+              <div>
+                <div style="font-weight:800;color:var(--navy-900);">[${escapeHtml(r.target_type)}] ${escapeHtml(r.target_title || r.target_id)}</div>
+                <div class="muted">Alasan: ${escapeHtml(r.reason)} • Status: ${escapeHtml(r.status)}</div>
+              </div>
+              <button type="button" class="btn btn-navy btn-sm" onclick="resolveReport('${escapeHtml(r.id)}')">Tandai Selesai</button>
+            </div>
+          `).join('')
+        : '<div class="empty-box">Tidak ada laporan konten.</div>';
+
+      const alumAdminBox = document.getElementById('adminAlumniList');
+      alumAdminBox.innerHTML = state.profiles.length
+        ? state.profiles.map((p) => `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#F8FAFC;border:1px solid var(--border-soft);margin-bottom:8px;">
+              <div>
+                <strong>${escapeHtml(p.full_name)}</strong> <span class="badge-year">Angkatan ${escapeHtml(p.graduation_year)}</span>
+                <div class="muted">${escapeHtml(p.occupation || '-')} ${p.domicile ? '• ' + escapeHtml(p.domicile) : ''}</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openProfile('${escapeHtml(p.id)}')">Lihat Profil</button>
+            </div>
+          `).join('')
+        : '<div class="empty-box">Belum ada data alumni.</div>';
+    }
+
+    async function handleCreateEvent(event) {
+      event.preventDefault();
+      const newEvt = {
+        id: 'local-e-' + Date.now(),
+        title: document.getElementById('evtTitle').value.trim(),
+        event_date: document.getElementById('evtDate').value,
+        event_time: document.getElementById('evtTime').value.trim() || '08:30 WIB - Selesai',
+        location: document.getElementById('evtLocation').value.trim(),
+        organizer: document.getElementById('evtOrganizer').value.trim(),
+        description: document.getElementById('evtDesc').value.trim()
+      };
+
+      try {
+        setLoading(true, 'Menyimpan agenda reuni...');
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient
+            .from('events')
+            .insert({ ...newEvt, id: undefined, created_by: state.user?.id || null })
+            .select()
+            .single();
+          if (error) throw error;
+          state.events.unshift(data);
+        } else {
+          state.events.unshift(newEvt);
+        }
+        event.target.reset();
+        renderEventsAndAnnouncements();
+        renderHome();
+        showToast('Agenda reuni berhasil ditambahkan!');
+      } catch (err) {
+        showToast('Gagal menyimpan agenda reuni: ' + err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function handleCreateAnnouncement(event) {
+      event.preventDefault();
+      const newAnn = {
+        id: 'local-a-' + Date.now(),
+        title: document.getElementById('annTitle').value.trim(),
+        content: document.getElementById('annContent').value.trim()
+      };
+
+      try {
+        setLoading(true, 'Mempublikasikan pengumuman...');
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient
+            .from('announcements')
+            .insert({ ...newAnn, id: undefined, created_by: state.user?.id || null })
+            .select()
+            .single();
+          if (error) throw error;
+          state.announcements.unshift(data);
+        } else {
+          state.announcements.unshift(newAnn);
+        }
+        event.target.reset();
+        renderEventsAndAnnouncements();
+        renderHome();
+        showToast('Pengumuman berhasil dipublikasikan!');
+      } catch (err) {
+        showToast('Gagal membuat pengumuman: ' + err.message, true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function resolveReport(reportId) {
+      try {
+        if (supabaseClient) {
+          const { error } = await supabaseClient
+            .from('reports')
+            .update({ status: 'resolved' })
+            .eq('id', reportId);
+          if (error) throw error;
+        }
+        state.reports = state.reports.filter((r) => r.id !== reportId);
+        renderAdminGate();
+        showToast('Laporan ditandai selesai.');
+      } catch (err) {
+        showToast('Gagal memperbarui laporan: ' + err.message, true);
+      }
+    }
+
+    // =========================================================================
+    // INISIALISASI
+    // =========================================================================
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    (async function boot() {
+      await initAuth();
+      await loadAllData();
+    })();
+  </script>
+</body>
+</html>
